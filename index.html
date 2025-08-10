@@ -1,0 +1,51 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undertale Boss Fight</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <div id="boss-area">
+             <img id="boss-sprite" src="/ezgif-4dfc6cc600e456.gif" alt="Boss">
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div id="ui-container">
+            <div id="player-stats-box" class="ui-box">
+                <div id="player-stats">
+                    <span>LV 1</span>
+                    <span id="player-hp">HP 20 / 20</span>
+                </div>
+            </div>
+            <div id="dialogue-box" class="ui-box">
+                <div id="dialogue-text-container">
+                    <p id="dialogue-text"></p>
+                </div>
+                <div id="action-buttons">
+                    <button class="action-btn" data-action="FIGHT">* FIGHT</button>
+                    <button class="action-btn" data-action="ACT">* ACT</button>
+                    <button class="action-btn" data-action="ITEM">* ITEM</button>
+                    <button class="action-btn" data-action="MERCY">* MERCY</button>
+                </div>
+                <div id="z-prompt" style="display: none;">[Z]</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "main": "./main.js",
+            "player": "./player.js",
+            "boss": "./boss.js",
+            "attacks": "./attacks.js",
+            "ui": "./ui.js",
+            "audio": "./audio.js"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

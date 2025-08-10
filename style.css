@@ -1,0 +1,118 @@
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'VT323', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 20px 0;
+    font-size: 24px;
+}
+
+#game-container {
+    width: 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#boss-area {
+    height: 150px;
+    margin-bottom: -120px; /* Moves boss closer to battle box */
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative; /* To ensure it's rendered on top */
+    z-index: 10;
+}
+
+#boss-sprite {
+    max-height: 160px;
+    image-rendering: pixelated;
+}
+
+#game-canvas {
+    background-color: #000;
+    box-sizing: border-box; /* Ensures border is inside width/height */
+}
+
+#ui-container {
+    width: 100%;
+    margin-top: -164px; /* Move UI up to overlap with canvas */
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0;
+    position: relative; /* Ensure it renders above canvas content */
+    z-index: 5;
+}
+
+.ui-box {
+    border: 4px solid #fff;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#dialogue-box {
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+#dialogue-text-container {
+    flex-grow: 1;
+}
+
+#dialogue-text {
+    margin: 0;
+    word-break: break-word;
+    line-height: 1.2;
+}
+
+#player-stats-box {
+    height: 160px;
+}
+
+#player-stats {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px;
+    height: 100%;
+}
+
+#action-buttons {
+    display: none; /* Initially hidden, controlled by JS */
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.action-btn:hover, .action-btn.selected {
+    color: #ff0;
+}
+
+#z-prompt {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    color: #fff;
+    font-size: 20px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
